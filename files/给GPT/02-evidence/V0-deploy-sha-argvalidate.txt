@@ -1,0 +1,22 @@
+== Gate A V0: verify/reuse proxy + sha + py_compile + arg validation ==
+2027-01-01T14:00:02+08:00
+-- pre-existing file / deploy mode --
+-rwxr-xr-x 1 root root 10499 Dec 31 22:46 /root/g3/g3_allowlist_proxy.py
+pre_existing=yes -> Gate A auth: 若已存在且 SHA 相符 → 核验 SHA 相符后复用（未 copy）
+deployed_path=/root/g3/g3_allowlist_proxy.py
+sha256=de4e6357b9156508c425c01f9cb585f5975de6fd69fea5787690ab462b5481ae
+size=10499
+sha_match=yes size_match=yes
+-- original proxies sha (must be unchanged) --
+abfaea7a818f869fe2b0fd58aee027b2e2239115c2fc9d39d06e26b5140bb516  /root/g2/g1c_allowlist_proxy.py
+3b9982edd547810fc287d5e13d9c7a1281367fcefc3b5c518cb1133da105ceed  /root/g1/g1c_allowlist_proxy.py
+63eac81fe33e59e48a44d4b6318081b828aecccf04263e533b94f7bd99e9dcaa  /root/g2/g1c_apply_isolation.sh
+-- py_compile --
+py_compile_rc=0
+-- arg validation: --idle-timeout must reject 0 / -1 / nan / inf / -inf --
+value=0 rc=2 error=g3_allowlist_proxy.py: error: --idle-timeout must be a finite number > 0
+value=-1 rc=2 error=g3_allowlist_proxy.py: error: --idle-timeout must be a finite number > 0
+value=nan rc=2 error=g3_allowlist_proxy.py: error: --idle-timeout must be a finite number > 0
+value=inf rc=2 error=g3_allowlist_proxy.py: error: --idle-timeout must be a finite number > 0
+value=-inf rc=2 error=g3_allowlist_proxy.py: error: argument --idle-timeout: expected one argument
+== V0 done ==
