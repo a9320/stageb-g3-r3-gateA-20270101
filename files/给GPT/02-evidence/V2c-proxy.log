@@ -1,0 +1,3 @@
+{"ts": "2027-01-01T14:06:40.496580+08:00", "event": "proxy_start", "port": 18082, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 30.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2027-01-01T14:06:40.647904+08:00"}
+{"event": "relay_error", "target": "cdn.alpinelinux.org:443", "idle_timeout": 30.0, "duration_s": 0.501, "bytes_client_to_upstream": 0, "bytes_upstream_to_client": 0, "error": {"dir": "client_to_upstream", "error": "ConnectionResetError(104, 'Connection reset by peer')"}, "ts": "2027-01-01T14:06:41.200484+08:00"}
