@@ -1,0 +1,7 @@
+== Gate A V2a: idle protection + idle_timeout_close (port 18081, idle=5s) ==
+ts=2027-01-01T14:04:39+0800
+result={"got200": true, "closed_after_s": 5.02, "recv_err": null, "idle_timeout_close_logged": true}
+-- proxy log --
+{"ts": "2027-01-01T14:04:34.610167+08:00", "event": "proxy_start", "port": 18081, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 5.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2027-01-01T14:04:34.724732+08:00"}
+{"event": "idle_timeout_close", "target": "cdn.alpinelinux.org:443", "idle_timeout": 5.0, "duration_s": 5.004, "bytes_client_to_upstream": 0, "bytes_upstream_to_client": 0, "ts": "2027-01-01T14:04:39.743437+08:00"}
