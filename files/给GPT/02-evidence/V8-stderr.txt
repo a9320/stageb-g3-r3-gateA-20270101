@@ -1,0 +1,1 @@
+G3_PROXY_LOG_FAIL event=normal_eof err=IsADirectoryError(21, 'Is a directory')
