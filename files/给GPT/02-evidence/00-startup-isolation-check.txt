@@ -1,0 +1,42 @@
+== Gate A startup isolation check (§2.2 ①; first WSL operation of Gate A) ==
+2027-01-01T13:59:03+0800
+-- uptime --
+ 13:59:03 up 0 min,  1 user,  load average: 0.00, 0.00, 0.00
+-- boot --
+         system boot  2027-01-01 13:59
+-- script sha --
+63eac81fe33e59e48a44d4b6318081b828aecccf04263e533b94f7bd99e9dcaa  /root/g2/g1c_apply_isolation.sh
+de4e6357b9156508c425c01f9cb585f5975de6fd69fea5787690ab462b5481ae  /root/g3/g3_allowlist_proxy.py
+abfaea7a818f869fe2b0fd58aee027b2e2239115c2fc9d39d06e26b5140bb516  /root/g2/g1c_allowlist_proxy.py
+3b9982edd547810fc287d5e13d9c7a1281367fcefc3b5c518cb1133da105ceed  /root/g1/g1c_allowlist_proxy.py
+-- apply isolation --
+isolation_applied GW=172.18.16.1 DEV=eth0
+apply_rc=0
+-- verify §2.2 ① --
+-- ip rule show --
+0:	from all lookup local
+100:	from all fwmark 0x1 lookup 100
+32766:	from all lookup main
+32767:	from all lookup default
+-- ip route show --
+172.18.16.0/20 dev eth0 proto kernel scope link src 172.18.16.100 
+-- ip route show table 100 --
+default via 172.18.16.1 dev eth0 
+-- ip -6 route show --
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+-- rp_filter all/eth0 --
+0
+0
+-- docker state after reboot (should stay masked/inactive) --
+inactive
+inactive
+inactive
+masked
+masked
+masked
+-- drop-in dir absent? --
+ls: cannot access '/etc/systemd/system/docker.service.d': No such file or directory
+-- old proxies sha (must be unchanged) --
+abfaea7a818f869fe2b0fd58aee027b2e2239115c2fc9d39d06e26b5140bb516  /root/g2/g1c_allowlist_proxy.py
+3b9982edd547810fc287d5e13d9c7a1281367fcefc3b5c518cb1133da105ceed  /root/g1/g1c_allowlist_proxy.py
+== startup isolation check done ==
