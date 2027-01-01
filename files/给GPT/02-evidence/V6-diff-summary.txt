@@ -1,0 +1,22 @@
+== Gate A V6: diff g2 -> v113 (semantic = --strip-trailing-cr) ==
+2027-01-01T14:06:42+08:00
+raw_diff_bytes=17319 raw_hunks=1
+stripcr_diff_bytes=7041 stripcr_hunks=6 added=85 removed=10
+-- stripcr hunk headers --
+@@ -1,14 +1,22 @@
+@@ -38,6 +46,7 @@
+@@ -73,6 +82,7 @@
+@@ -92,6 +102,7 @@
+@@ -114,20 +125,80 @@
+@@ -140,12 +211,16 @@
+-- keyword presence in stripcr diff --
+import math: False
+idle_timeout: True
+_cur_target: True
+normal_eof: True
+idle_timeout_close: True
+relay_error: True
+G3_PROXY_LOG_FAIL: True
+faillog: True
+math.isfinite: True
+proxy_start: True
