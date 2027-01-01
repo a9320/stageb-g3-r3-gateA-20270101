@@ -1,0 +1,157 @@
+--- /root/g2/g1c_allowlist_proxy.py	2026-12-30 22:29:19.017046526 +0800
++++ /root/g3/g3_allowlist_proxy.py	2026-12-31 22:46:18.631907060 +0800
+@@ -1,14 +1,22 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""G1-C allowlist CONNECT/HTTP proxy (stdlib only).
++"""G3-dedicated allowlist CONNECT/HTTP proxy (stdlib only; derived from /root/g2/g1c_allowlist_proxy.py).
+ 
++- G3 copy (v1.1.3): semantics unchanged except connection-level idle timeout and connection-end logging:
++  a connection is closed only when NO bytes flow in either direction for --idle-timeout seconds (default 600.0s);
++  no per-direction recv timeout; every connection end is logged as JSONL event:
++  `normal_eof` | `idle_timeout_close` | `relay_error`.
++  Counter semantics: bytes_client_to_upstream / bytes_upstream_to_client count bytes RECEIVED from each side
++  via recv() (received volume, not confirmed-delivered bytes; a send failure carries the relay_error event).
++  If writing the connection-end log fails, it is NOT swallowed: a JSONL fallback record is appended to
++  `<log>.faillog` and a line is written to stderr.
+ - Listens ONLY on 127.0.0.1:<port>.
+ - Exact hostname allowlist (lowercase); no wildcard, no suffix match.
+ - CONNECT allowed only to port 443 for allowlisted exact host.
+ - Plain HTTP GET/HEAD allowed only to allowlisted exact host (port 80).
+ - Every request decision logged as JSONL to --log.
+ """
+-import argparse, datetime, json, socket, socketserver, threading, urllib.parse
++import argparse, datetime, json, math, socket, socketserver, sys, threading, time, urllib.parse
+ 
+ SO_MARK = 36
+ 
+@@ -38,6 +46,7 @@
+ class Handler(socketserver.StreamRequestHandler):
+     allow = set()
+     log_path = None
++    idle_timeout = 600.0
+ 
+     def _log(self, rec):
+         rec["ts"] = now()
+@@ -73,6 +82,7 @@
+             pass
+ 
+     def _handle_connect(self, target):
++        self._cur_target = target
+         host, sep, port_s = target.rpartition(":")
+         host = host.lower()
+         port = int(port_s) if sep and port_s.isdigit() else 443
+@@ -92,6 +102,7 @@
+         self._relay(up)
+ 
+     def _handle_http(self, method, target):
++        self._cur_target = target
+         u = urllib.parse.urlsplit(target)
+         host = (u.hostname or "").lower()
+         port = u.port or 80
+@@ -114,20 +125,80 @@
+         self._relay(up)
+ 
+     def _relay(self, up):
+-        up.settimeout(60); self.connection.settimeout(60)
+-        def pipe(a, b):
++        # G3 copy (v1.1.2): connection-level idle timeout (activity in EITHER direction resets the timer;
++        # no per-direction recv timeout) + connection-end reason logging:
++        # normal_eof | idle_timeout_close | relay_error.
++        up.settimeout(None); self.connection.settimeout(None)
++        idle = float(self.idle_timeout)
++        t0 = time.monotonic()
++        last = [t0]
++        lk = threading.Lock()
++        done = threading.Event()
++        idle_closed = threading.Event()
++        stats = {"c2u": 0, "u2c": 0}
++        errs = []
++
++        def monitor():
++            step = min(0.5, max(0.05, idle / 10.0))
++            while not done.is_set():
++                time.sleep(step)
++                with lk:
++                    idle_for = time.monotonic() - last[0]
++                if idle_for >= idle:
++                    idle_closed.set()
++                    try: self.connection.shutdown(socket.SHUT_RDWR)
++                    except Exception: pass
++                    try: up.shutdown(socket.SHUT_RDWR)
++                    except Exception: pass
++                    return
++
++        def pipe(a, b, key, dname):
+             try:
+                 while True:
+                     d = a.recv(65536)
+                     if not d: break
++                    with lk:
++                        last[0] = time.monotonic()
++                        stats[key] += len(d)
+                     b.sendall(d)
+-            except Exception:
+-                pass
++            except Exception as e:
++                if not idle_closed.is_set():
++                    errs.append({"dir": dname, "error": repr(e)})
+             try: b.shutdown(socket.SHUT_WR)
+             except Exception: pass
+-        t1 = threading.Thread(target=pipe, args=(self.connection, up), daemon=True)
+-        t2 = threading.Thread(target=pipe, args=(up, self.connection), daemon=True)
+-        t1.start(); t2.start(); t1.join(); t2.join()
++        t1 = threading.Thread(target=pipe, args=(self.connection, up, "c2u", "client_to_upstream"), daemon=True)
++        t2 = threading.Thread(target=pipe, args=(up, self.connection, "u2c", "upstream_to_client"), daemon=True)
++        tm = threading.Thread(target=monitor, daemon=True)
++        t1.start(); t2.start(); tm.start()
++        t1.join(); t2.join()
++        done.set()
++        tm.join(timeout=2)
++        if idle_closed.is_set():
++            reason = "idle_timeout_close"
++        elif errs:
++            reason = "relay_error"
++        else:
++            reason = "normal_eof"
++        rec = {"event": reason, "target": getattr(self, "_cur_target", None), "idle_timeout": idle,
++               "duration_s": round(time.monotonic() - t0, 3),
++               "bytes_client_to_upstream": stats["c2u"], "bytes_upstream_to_client": stats["u2c"]}
++        if errs:
++            rec["error"] = errs[0]
++            if len(errs) > 1:
++                rec["error_count"] = len(errs)
++        try:
++            self._log(rec)
++        except Exception as e:
++            try:
++                with open(str(self.log_path) + '.faillog', 'a', encoding='utf-8') as f:
++                    f.write(json.dumps({'ts': now(), 'event': 'log_write_failed', 'orig_event': rec.get('event'), 'error': repr(e), 'rec': rec}, ensure_ascii=False) + "\n")
++            except Exception:
++                pass
++            try:
++                sys.stderr.write('G3_PROXY_LOG_FAIL event=%s err=%r\n' % (rec.get('event'), e))
++                sys.stderr.flush()
++            except Exception:
++                pass
+         try: up.close()
+         except Exception: pass
+ 
+@@ -140,12 +211,16 @@
+     ap.add_argument("--port", type=int, default=18080)
+     ap.add_argument("--allow", required=True)
+     ap.add_argument("--log", required=True)
++    ap.add_argument("--idle-timeout", type=float, default=600.0)
+     a = ap.parse_args()
++    if not math.isfinite(a.idle_timeout) or a.idle_timeout <= 0:
++        ap.error("--idle-timeout must be a finite number > 0")
+     Handler.allow = set(h.strip().lower() for h in a.allow.split(",") if h.strip())
+     Handler.log_path = a.log
++    Handler.idle_timeout = a.idle_timeout
+     srv = Server(("127.0.0.1", a.port), Handler)
+     with open(a.log, "a", encoding="utf-8") as f:
+-        f.write(json.dumps({"ts": now(), "event": "proxy_start", "port": a.port, "allow": sorted(Handler.allow)}) + "\n")
++        f.write(json.dumps({"ts": now(), "event": "proxy_start", "port": a.port, "allow": sorted(Handler.allow), "idle_timeout": a.idle_timeout}) + "\n")
+     srv.serve_forever()
+ 
+ if __name__ == "__main__":
