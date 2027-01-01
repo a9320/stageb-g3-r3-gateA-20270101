@@ -1,0 +1,1 @@
+{"ts": "2027-01-01T14:06:42.880220+08:00", "event": "log_write_failed", "orig_event": "normal_eof", "error": "IsADirectoryError(21, 'Is a directory')", "rec": {"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 30.0, "duration_s": 0.501, "bytes_client_to_upstream": 0, "bytes_upstream_to_client": 0, "ts": "2027-01-01T14:06:42.853903+08:00"}}
