@@ -1,0 +1,25 @@
+HTTP/1.1 200 OK
+Content-Length: 0
+Connection: close
+
+HTTP/2 200 
+content-security-policy: script-src 'self'
+content-type: application/octet-stream
+etag: "6b371c1d-265a8e"
+last-modified: Fri, 01 Jan 2027 03:23:09 GMT
+referrer-policy: origin-when-cross-origin
+server: nginx/1.27.5
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+via: 1.1 varnish, 1.1 varnish
+accept-ranges: bytes
+date: Fri, 01 Jan 2027 06:07:53 GMT
+age: 9
+x-served-by: cache-ams-eham8680094-AMS, cache-lax-kwhp1940057-LAX
+x-cache: HIT, HIT
+x-cache-hits: 32, 1
+x-timer: S1798783673.947178,VS0,VE132
+vary: Origin
+content-length: 2513550
+
