@@ -1,0 +1,21 @@
+== Gate A V4: log format ==
+2027-01-01T14:06:41+08:00
+-- proxy_start (V1) --
+{"ts": "2027-01-01T14:00:02.915753+08:00", "event": "proxy_start", "port": 18080, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 600.0}
+-- allowed/deny lines (V3) --
+{"method": "GET", "target": "http://example.com/", "host": "example.com", "port": 80, "decision": "deny_not_allowlisted", "status": 403, "ts": "2027-01-01T14:06:41.513300+08:00"}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:8443", "host": "cdn.alpinelinux.org", "port": 8443, "decision": "deny_port", "status": 403, "ts": "2027-01-01T14:06:41.513057+08:00"}
+{"method": "CONNECT", "target": "foo.cdn.alpinelinux.org:443", "host": "foo.cdn.alpinelinux.org", "port": 443, "decision": "deny_not_allowlisted", "status": 403, "ts": "2027-01-01T14:06:41.512695+08:00"}
+{"method": "CONNECT", "target": "example.com:443", "host": "example.com", "port": 443, "decision": "deny_not_allowlisted", "status": 403, "ts": "2027-01-01T14:06:41.512208+08:00"}
+-- conn_end events per log --
+V1-proxy.log: 1 "event": "normal_eof"
+V2a-proxy.log: 1 "event": "idle_timeout_close"
+V2b-proxy.log: 1 "event": "normal_eof"
+V2c-proxy.log: 1 "event": "relay_error"
+-- payload keyword check (count in proxy logs; expect 0) --
+/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/00-precheck/proxy-v11/V1-proxy.log:0
+/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/00-precheck/proxy-v11/V2a-proxy.log:0
+/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/00-precheck/proxy-v11/V2b-proxy.log:0
+/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/00-precheck/proxy-v11/V2c-proxy.log:0
+/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/00-precheck/proxy-v11/V3-proxy.log:0
+== V4 done ==
