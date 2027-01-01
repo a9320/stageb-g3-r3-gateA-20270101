@@ -1,0 +1,59 @@
+# PACKAGE_MANIFEST · 给GPT · G3 r3 Gate A 核验 · 2027-01-01
+
+除本清单外共 53 个文件；每行 = 包内相对路径、SHA-256、字节数。
+
+| 文件 | SHA-256 | 字节数 |
+|---|---|---|
+| `00-说明与提问.md` | `a67138c754fadba849456cb1272203340848cc41f140ad12a376077f8d620d34` | 5675 |
+| `01-gateA-summary.md` | `491beca6ddbcf893ee2e183dcd4019bed7074db69882800541eda03a28c0c5f0` | 7504 |
+| `02-evidence/00-budget-monitor-verify.txt` | `779327e1ff7c7dc5fbb2bfd12b888fdbd205c134405fd611b19835cbb60bcd80` | 498 |
+| `02-evidence/00-startup-isolation-check.txt` | `4b917c1e2d55107ff58fcd27d75185ec808bad0b940e46977e85df378249ab9f` | 1625 |
+| `02-evidence/01-proxy-running-check.txt` | `19bffda88c317a0fa679387a94b39a47ab31c1602a09cbe713da0a5b59c3e2ee` | 1702 |
+| `02-evidence/gateA-summary.md` | `491beca6ddbcf893ee2e183dcd4019bed7074db69882800541eda03a28c0c5f0` | 7504 |
+| `02-evidence/MANIFEST.sha256` | `db113f17d2b7318ebbb1b4130bc8d5d7d8557cced38c0f74c502de7ec7a50cbe` | 4449 |
+| `02-evidence/V0-deploy-sha-argvalidate.txt` | `ca1fc4a81a44db701cddd1571ccca01604cd2df51e91d65da3a2ce86ea237775` | 1406 |
+| `02-evidence/V1-headers.txt` | `f572821c9eaac11e5a77796bc08f2ddf1dcc5ad4db86176145d8ddefd5bb537c` | 703 |
+| `02-evidence/V1-long-download.txt` | `db348843bfa4dca92ab2cc71a4a88877ca35a02dc0b0a13017f80b0202080605` | 1763 |
+| `02-evidence/V1-proxy-stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V1-proxy.log` | `67fdc926208d515df077ef4a1287be7e6830e766c235907e1e1f5f76e827317b` | 541 |
+| `02-evidence/V1-proxy.pid` | `612111a352a571cbed3927ec6f74948849bcc9fe8489bf4f0d6235afdc0a4ad7` | 3 |
+| `02-evidence/V2a-idle-close.txt` | `fb9dec21fec79d60519ccf7b96cc2df287e8be980df457feb97c9e2b74d76f46` | 757 |
+| `02-evidence/V2a-proxy.log` | `01c4489a13807835f21477189e523316118d60002b4aa53140c66e4083622a92` | 535 |
+| `02-evidence/V2a-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V2b-attempt1-timeout/V2b-headers.txt` | `3e256e9a36e2ffa8e4a9e49b9911da388154637f33315c1b6d1aec89a0a70c02` | 706 |
+| `02-evidence/V2b-attempt1-timeout/V2b-oneway-active.txt` | `36736769201e1204be4b31dd2c0e1c765f20a80b68a8b652156d4c963802f96a` | 865 |
+| `02-evidence/V2b-attempt1-timeout/V2b-proxy.log` | `6a5880d1e3359214b770e2c8e46e417fd3527521781910de4ef039a0f8b0c4e8` | 537 |
+| `02-evidence/V2b-attempt1-timeout/V2b-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V2b-attempt2-invalid-idle600-timeout/V2b-headers.txt` | `37351628c8cf5031f5d7bccc744291d83e7a2dea251bebfdaac1e0380e219c76` | 704 |
+| `02-evidence/V2b-attempt2-invalid-idle600-timeout/V2b-oneway-active.txt` | `b6a6c1c965532f24d5450c7396244642f9fcd462e5d671632fcb104c7a29f198` | 952 |
+| `02-evidence/V2b-attempt2-invalid-idle600-timeout/V2b-proxy.log` | `599c44cb0f9cac3d67e4ee457e8d5326884a7126feb742512d3ee7bf188fb8d9` | 541 |
+| `02-evidence/V2b-attempt2-invalid-idle600-timeout/V2b-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V2b-attempt3-invalid-idle600/V2b-headers.txt` | `b91c384f1f00e8dfb406399122906ef8282f161d9ace5f620aafae97ea8dacc6` | 704 |
+| `02-evidence/V2b-attempt3-invalid-idle600/V2b-oneway-active.txt` | `28ab72281302e3dfc8857b0aa6d9f432d2f11c4d72afa63e3f486ea5ba283957` | 977 |
+| `02-evidence/V2b-attempt3-invalid-idle600/V2b-proxy.log` | `d68b3c6259bd2fe693d62481163e91b130308358e1c824122032acfd82407ae5` | 541 |
+| `02-evidence/V2b-attempt3-invalid-idle600/V2b-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V2b-headers.txt` | `ed9643f171f9a76fe56e3a993b206a04e83ceed06879114e224612dd2a398dc2` | 703 |
+| `02-evidence/V2b-oneway-active.txt` | `5ba13914a49e4fd79ee0c8827d76e8b08bdd357d7356a88607dda46ece5531d5` | 1081 |
+| `02-evidence/V2b-proxy.log` | `c49fe71d52fcc8522aed769a112ab314bca8ed1732978014a222f294458611fa` | 537 |
+| `02-evidence/V2b-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V2c-proxy.log` | `b2fd0371236e6dcc9519239bef07adbb760355eec4bb7477713f5ac537032dc9` | 636 |
+| `02-evidence/V2c-relay-error.txt` | `195e308d9c71cbdb2a309a00579bc8d29a25acaefb71374598e04d9b7f6fb41b` | 1192 |
+| `02-evidence/V2c-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V3-allowlist-regression.txt` | `2c18ebf573203e4c09093bb97191cbbff95fb87f68aec7a38bbab58ead507314` | 1219 |
+| `02-evidence/V3-proxy.log` | `971e69b3c77d9e413b9184a63250343f2fe9625826256e6074d8e4442b934e6a` | 889 |
+| `02-evidence/V3-stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
+| `02-evidence/V4-log-format.txt` | `f290b12e2e316bd023c1f3d88127b5442d412d4a059af43f687dbbac886ab6af` | 1782 |
+| `02-evidence/V5-listen-bypass.txt` | `3af910794fea8020b7062a2fc276f29940d666911359f262f9695f8bc48e7a0c` | 825 |
+| `02-evidence/V6-diff-stripcr.txt` | `8e68fe01663e18ca5ae3478f47181be1b067dde39888fa2fed918710169f2a12` | 7041 |
+| `02-evidence/V6-diff-summary.txt` | `575e4405a7d3fdc1eca8e1aea56ebaff2ba9c5819f6859425b7f4d3ab4d96142` | 560 |
+| `02-evidence/V6-diff.txt` | `1fb6de3a88d1e39b4427f7ff1276cd5c56ffcbfdf21009017c84cacd239c56fd` | 17319 |
+| `02-evidence/V7-stop-all-ports-correction.txt` | `c35d45b003d7bb94761502ab851e67bff82f55ecff8fe6422cd55ff817e01f75` | 3111 |
+| `02-evidence/V7-stop-all-ports.txt` | `1b3560919f0a3776a5a875834ebe74061067804986e3db86c39bf8fcb268054f` | 332 |
+| `02-evidence/v8/proxy_v8.log` | `22d155799d4da5eb4c0441aa3383bb28365b7b41847c4c42381da2f84aeea016` | 321 |
+| `02-evidence/v8/proxy_v8.log.faillog` | `0842449728ef38e1cd97f6d8400520f485e4e7faa9f40388ebd27c4ca2a88651` | 368 |
+| `02-evidence/v8/stderr.txt` | `87b91a4437cec2f29193310c9e0f4d6462aa5abe9a14cac2993b53ca6b700c50` | 79 |
+| `02-evidence/V8-faillog` | `0842449728ef38e1cd97f6d8400520f485e4e7faa9f40388ebd27c4ca2a88651` | 368 |
+| `02-evidence/V8-logfail-fallback.txt` | `5a9531d74ad7f972d2479e7851226d15eb537280c5e9d4d60264f8ae0b3ac9da` | 1052 |
+| `02-evidence/V8-stderr.txt` | `87b91a4437cec2f29193310c9e0f4d6462aa5abe9a14cac2993b53ca6b700c50` | 79 |
+| `03-GateA-auth-authorized.md` | `7cd617bfd27df8d76cd93da170d46861472c2455f8a5935cfbda29aab1f37ac7` | 5919 |
+| `04-参考-GPT建议125.txt` | `b7f5c647c905f62844d38244088133382c2088fde53ad43191f2e224132a93fc` | 5626 |
