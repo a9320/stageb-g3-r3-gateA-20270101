@@ -1,0 +1,9 @@
+== Gate A V7: stop 18080 main proxy & ensure 18080/18081/18082 no listener (proxy stop-state check §2.2 ③) ==
+2027-01-01T14:06:43+08:00
+main_proxy_pid=410
+main_proxy_alive_after=yes
+-- any g3_allowlist_proxy processes? --
+none
+-- ss -lntup 18080/18081/18082 (WSL) --
+no_listener_18080_18081_18082_in_wsl
+== V7 (WSL part) done ==
