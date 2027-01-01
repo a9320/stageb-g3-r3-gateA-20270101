@@ -1,0 +1,41 @@
+== Gate A V1: >60s single-direction HTTPS download via main proxy (--limit-rate 25k) ==
+ts=2027-01-01T14:00:03+0800
+url=https://cdn.alpinelinux.org/v3.25/community/x86_64/APKINDEX.tar.gz
+curl_rc=0
+curl_metrics: http=200 size=2513550 time=271.399397 speed=9261
+content_length_header=2513550
+downloaded_bytes=2513550
+size_eq_content_length=yes
+connects_before=0 connects_after=1 new_connects=1
+time_total=271.399397 time_total_gt_60=yes
+proxy_end_event_duration_s=271.624 dur_close_to_time_total=yes
+note: re-parsed from artifacts (V1-headers.txt + V1-proxy.log); content-length taken from HTTP/2 response block (last match); end event read after log flush
+-- headers (V1-headers.txt) --
+HTTP/1.1 200 OK
+Content-Length: 0
+Connection: close
+
+HTTP/2 200 
+content-security-policy: script-src 'self'
+content-type: application/octet-stream
+etag: "6b371c1d-265a8e"
+last-modified: Fri, 01 Jan 2027 03:23:09 GMT
+referrer-policy: origin-when-cross-origin
+server: nginx/1.27.5
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+via: 1.1 varnish, 1.1 varnish
+accept-ranges: bytes
+date: Fri, 01 Jan 2027 06:00:05 GMT
+age: 10
+x-served-by: cache-ams-eham8680094-AMS, cache-lax-kwhp1940093-LAX
+x-cache: HIT, HIT
+x-cache-hits: 32, 1
+x-timer: S1798783206.998288,VS0,VE1
+vary: Origin
+content-length: 2513550
+-- proxy log (full) --
+{"ts": "2027-01-01T14:00:02.915753+08:00", "event": "proxy_start", "port": 18080, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 600.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2027-01-01T14:00:03.185149+08:00"}
+== V1 done ==
