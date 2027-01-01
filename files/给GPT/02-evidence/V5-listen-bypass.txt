@@ -1,0 +1,22 @@
+== Gate A V5: listen & no direct bypass ==
+2027-01-01T14:06:42+08:00
+-- ss -lntup (18080/18081/18082) --
+tcp   LISTEN 0      5           127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=410,fd=3))         
+-- ip rule show --
+0:	from all lookup local
+100:	from all fwmark 0x1 lookup 100
+32766:	from all lookup main
+32767:	from all lookup default
+-- ip route show --
+172.18.16.0/20 dev eth0 proto kernel scope link src 172.18.16.100
+-- ip route show table 100 --
+default via 172.18.16.1 dev eth0
+-- ip -6 route show --
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+-- rp_filter all/eth0 --
+0
+0
+-- direct bypass attempt (no proxy env, --noproxy '*'; expect fail) --
+curl: (7) Failed to connect to cdn.alpinelinux.org port 443 after 5 ms: Couldn't connect to server
+direct_http=000 direct_curl_rc=7
+== V5 done ==
