@@ -1,0 +1,39 @@
+# V7 收尾 · 更正记录（2027-01-01）
+
+> 本文件为新增更正记录；原 `V7-stop-all-ports.txt` 原样保留（未覆盖、未修改；sha256 `1b3560919f0a3776a5a875834ebe74061067804986e3db86c39bf8fcb268054f`）。
+
+## 一、原记录与问题
+- 原记录（`V7-stop-all-ports.txt`）：`main_proxy_pid=410`；`main_proxy_alive_after=yes`；随后 `ps -eo pid,args | grep g3_allowlist_proxy | grep -v grep` → none；`ss -lntup` 18080/18081/18082 → no_listener。
+- 问题：`main_proxy_alive_after=yes` 是误判。该检查以 `/proc/410` 是否存在判定“存活”；driver 对 pid 410 发送 SIGTERM 后进程已终止，但父进程（Gate A driver Python，`subprocess.Popen` 的父）未 reap 前 `/proc/410` 仍存在（zombie/defunct 条目）→ 误判 alive。
+- 限制如实说明：当时未记录 `/proc/410/stat` 的 `State`/`PPid` 字段，无法回取当时状态字段；依据同一秒内 `ps` 已无 g3_allowlist_proxy 进程（zombie args 为空、grep 不匹配）、`ss` 无监听，且 driver 退出后 `/proc/410` 消失，判定 pid 410 已终止（zombie 期过后被回收）。
+
+## 二、重核输出（2027-01-01 14:28:47，WSL + Windows）
+```
+== V7 correction: re-verify (2027-01-01 14:28:47) ==
+2027-01-01T14:28:47+0800
+-- pid 410 now? --
+proc_410_absent=yes
+-- ps -eo pid,ppid,state,args | grep g3_allowlist_proxy --
+no_proxy_procs
+-- ss -lntup 18080/18081/18082 --
+no_listeners_18080_18081_18082_in_wsl
+-- all listening --
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                   
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=148,fd=16))
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=148,fd=14))
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                             
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                             
+udp   UNCONN 0      0             0.0.0.0:53866      0.0.0.0:*    users:(("systemd-timesyn",pid=151,fd=17))
+udp   UNCONN 0      0               [::1]:323           [::]:*                                             
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                             
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=148,fd=15))
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=148,fd=17))
+-- Windows netstat '-ano' 18080/18081/18082 --
+no_listener_18080_18081_18082_in_windows
+-- Windows curl http://127.0.0.1:18080/ --
+curl rc=7 http=000 err=curl: (7) Failed to connect to 127.0.0.1:18080 after 0 ms: Could not connect to server
+```
+
+## 三、更正后的结论
+- 18080 主代理（pid 410）已停止；所有 V 实例（18081/18082 临时实例）均已停止；无 `g3_allowlist_proxy` 进程；WSL 侧 + Windows 侧 18080/18081/18082 均无监听。
+- **V7 = PASS（以本更正记录为准）**。
