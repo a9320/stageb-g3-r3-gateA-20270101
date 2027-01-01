@@ -1,0 +1,7 @@
+== Gate A V2b (attempt4; attempt1 timeout archived V2b-attempt1-timeout/; attempt2-3 invalid: --idle-timeout default 600 missing -> archived V2b-attempt2-invalid-idle600-timeout/ & V2b-attempt3-invalid-idle600/): one-way active > idle threshold NOT cut (port 18082, idle=5s) ==
+ts=2027-01-01T14:25:20+0800
+result={"attempt": 4, "curl_rc": 0, "metrics": "http=200 size=2513550 time=237.312401", "content_length": "2513550", "size": 2513550, "size_eq_cl": true, "normal_eof": true, "idle_timeout_close": false, "time_gt_5": true}
+-- proxy log --
+{"ts": "2027-01-01T14:21:22.470813+08:00", "event": "proxy_start", "port": 18082, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 5.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2027-01-01T14:21:22.626865+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 5.0, "duration_s": 237.611, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525749, "ts": "2027-01-01T14:25:20.249404+08:00"}
