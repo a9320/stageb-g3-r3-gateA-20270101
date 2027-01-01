@@ -1,0 +1,21 @@
+== Gate A V8: main-log write failure fallback (port 18081; idle=30s; GPT113 flow) ==
+ts=2027-01-01T14:06:43+0800
+result={
+ "steps": {
+  "proxy_start_written": true,
+  "listening": true,
+  "connect_200": true,
+  "allowed_logged_before_inject": true,
+  "waited_allowed_s": 0.003,
+  "injected_dir": true
+ },
+ "faillog_has_log_write_failed_normal_eof": true,
+ "waited_faillog_s": 0.564,
+ "within_15s": true,
+ "faillog_content": "{\"ts\": \"2027-01-01T14:06:42.880220+08:00\", \"event\": \"log_write_failed\", \"orig_event\": \"normal_eof\", \"error\": \"IsADirectoryError(21, 'Is a directory')\", \"rec\": {\"event\": \"normal_eof\", \"target\": \"cdn.alpinelinux.org:443\", \"idle_timeout\": 30.0, \"duration_s\": 0.501, \"bytes_client_to_upstream\": 0, \"bytes_upstream_to_client\": 0, \"ts\": \"2027-01-01T14:06:42.853903+08:00\"}}\n",
+ "stderr_has_G3_PROXY_LOG_FAIL_normal_eof": true,
+ "stderr_content": "G3_PROXY_LOG_FAIL event=normal_eof err=IsADirectoryError(21, 'Is a directory')\n",
+ "proxy_alive": true,
+ "main_log_is_dir": true,
+ "PASS": true
+}
