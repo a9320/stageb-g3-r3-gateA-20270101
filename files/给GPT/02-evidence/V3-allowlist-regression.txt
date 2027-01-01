@@ -1,0 +1,12 @@
+== Gate A V3: exact allowlist regression (port 18081; --allow cdn.alpinelinux.org) ==
+ts=2027-01-01T14:06:41+0800
+non_allowlisted_connect -> HTTP/1.1 403 Forbidden
+subdomain_connect -> HTTP/1.1 403 Forbidden
+allowlisted_non443_connect -> HTTP/1.1 403 Forbidden
+plain_http_non_allowlisted -> HTTP/1.1 403 Forbidden
+-- proxy log --
+{"ts": "2027-01-01T14:06:41.387562+08:00", "event": "proxy_start", "port": 18081, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 600.0}
+{"method": "GET", "target": "http://example.com/", "host": "example.com", "port": 80, "decision": "deny_not_allowlisted", "status": 403, "ts": "2027-01-01T14:06:41.513300+08:00"}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:8443", "host": "cdn.alpinelinux.org", "port": 8443, "decision": "deny_port", "status": 403, "ts": "2027-01-01T14:06:41.513057+08:00"}
+{"method": "CONNECT", "target": "foo.cdn.alpinelinux.org:443", "host": "foo.cdn.alpinelinux.org", "port": 443, "decision": "deny_not_allowlisted", "status": 403, "ts": "2027-01-01T14:06:41.512695+08:00"}
+{"method": "CONNECT", "target": "example.com:443", "host": "example.com", "port": 443, "decision": "deny_not_allowlisted", "status": 403, "ts": "2027-01-01T14:06:41.512208+08:00"}
